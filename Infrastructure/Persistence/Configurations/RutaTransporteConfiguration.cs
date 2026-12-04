@@ -1,8 +1,5 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Text;
-
-using Core.Domain.Entities;
+﻿using Core.Domain.Entities;
+using Core.Domain.Enums;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Metadata.Builders;
 
@@ -28,6 +25,7 @@ public sealed class RutaTransporteConfiguration : IEntityTypeConfiguration<RutaT
             .HasMaxLength(150);
 
         builder.Property(r => r.TipoServicio)
+            .HasConversion<string>()
             .IsRequired()
             .HasMaxLength(30);
 
@@ -46,10 +44,9 @@ public sealed class RutaTransporteConfiguration : IEntityTypeConfiguration<RutaT
             .IsRequired()
             .HasDefaultValue(false);
 
-        builder.Property(r => r.TipoIncidente)
-            .IsRequired()
-            .HasMaxLength(30)
-            .HasDefaultValue("Ninguno");
+        builder.Property(r => r.TipoAlertaActiva)
+            .HasConversion<string>()
+            .HasMaxLength(30);
 
         builder.Property(r => r.MinutosRetraso)
             .IsRequired()
@@ -58,11 +55,6 @@ public sealed class RutaTransporteConfiguration : IEntityTypeConfiguration<RutaT
         builder.HasOne<RutaTransporte>()
             .WithMany()
             .HasForeignKey(r => r.RutaAlternativaId)
-            .OnDelete(DeleteBehavior.Restrict);
-
-        builder.HasOne<Usuario>()
-            .WithMany()
-            .HasForeignKey(r => r.ReportadoPorUsuarioId)
             .OnDelete(DeleteBehavior.Restrict);
 
         builder.HasQueryFilter(r => !r.IsDeleted);
