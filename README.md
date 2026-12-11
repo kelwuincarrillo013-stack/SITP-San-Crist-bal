@@ -325,12 +325,13 @@ Editar `Presentation.Api/appsettings.json`. **`ConnectionStrings` y `JwtSettings
     "Key": "MINIMO_32_CARACTERES_PARA_FIRMAR_CON_HMAC_SHA256",
     "Issuer": "SITP-SanCristobal",
     "Audience": "SITP-WebClient",
-    "ExpirationMinutes": 60
+    "ExpirationMinutes": 15
   }
 }
 ```
 
 > ⚠️ Reemplazar `TU_PASSWORD` por la contraseña real del usuario `postgres`.  
+> ⏱️ **Vigencia del JWT:** `ExpirationMinutes` (15 por defecto) define cuánto tiempo vive el token. Se valida con `ValidateLifetime = true` y `ClockSkew = TimeSpan.Zero` (sin tolerancia); al vencer `exp` el middleware de autenticación responde **401 Unauthorized**.  
 > ⚠️ `JwtSettings.Key` **debe tener 32 caracteres o más**; la API valida esto al arrancar y falla si es más corta. La clave secreta nunca debe enviarse al repositorio en producción: se sustituye por una variable de entorno.  
 > 📌 **Prioridad de configuración:** si existe un archivo `.env` en la raíz del repositorio, `Program.cs` lo carga antes de arrancar y **sus variables sobrescriben `appsettings.json`** (p. ej. `ConnectionStrings__DefaultConnection=...`). El `.env` está declarado en `.gitignore` y no viaja con el repositorio.
 
